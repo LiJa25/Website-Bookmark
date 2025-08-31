@@ -5,24 +5,18 @@ function addBookmark() {
     const name = document.getElementById("bookmarkName").value.trim();
     const url = document.getElementById("bookmarkURL").value.trim();
 
-    // if (name.length < 3 || !isValidURL(url)) {
-    //     alert("Please enter a valid site name and URL.");
-    //     return;
-    // } 
+    if (name.length < 3 || !isValidURL(url)) {
+       alert("Please enter a valid site name and URL.");
+       return;
+     } 
 
-
-    // push new bookmark
     bookmarks.push({ name, url });
-
-    // re-render table
     renderTable();
-
-    // clear inputs
     document.getElementById("bookmarkName").value = "";
     document.getElementById("bookmarkURL").value = "";
 }
 
-// validate url
+
 function isValidURL(str) {
     const pattern = new RegExp(
         "^(https?:\\/\\/)?" + // protocol
@@ -35,7 +29,7 @@ function isValidURL(str) {
     return pattern.test(str);
 }
 
-// render table rows
+
 function renderTable() {
     let rows = "";
     bookmarks.forEach((bookmark, index) => {
@@ -59,7 +53,6 @@ function renderTable() {
     tableContent.innerHTML = rows;
 }
 
-// delete bookmark
 function deleteBookmark(i) {
     bookmarks.splice(i, 1);
     renderTable();
