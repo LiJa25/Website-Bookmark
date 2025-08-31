@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bookmarker</title>
+    <link rel="stylesheet" href="CSS/bootstrap.min.css">
+    <link rel="stylesheet" href="CSS/all.min.css">
+    <link rel="stylesheet" href="CSS/style.css">
+
+
+</head>
+
+<body>
+    <main class="interface py-5 position-relative">
+        <div class="container d-flex flex-column justify-content-center align-items-center">
+            <h1 class="py-2 position-relative">Bookmarker</h1>
+            <hr class="w-100">
+            <div class="bookmark-body w-100 p-4 mt-4 ">
+                <h2 class="mb-4 text-success text-center">
+                    <i class="fa-solid fa-bookmark"></i>
+                    Bookmark your favorite sites
+                    <i class="fa-solid fa-bookmark"></i>
+                </h2>
+                <!--& Site Name -->
+                <div class="mb-3">
+                    <label for="bookmarkName" class="form-label fw-semibold">
+                        <i class="fa-solid fa-book-bookmark me-2"></i> Site Name
+                    </label>
+                    <input type="text" placeholder="Bookmark Name" class="form-control" id="bookmarkName">
+                </div>
+                <!--& Site URL -->
+                <div class="mb-3">
+                    <label for="bookmarkURL" class="form-label fw-semibold">
+                        <i class="fa-solid fa-link me-2"></i> Site URL
+                    </label>
+                    <input type="url" placeholder="Website URL" class="form-control" id="bookmarkURL">
+                </div>
+                <!--& Submit Button -->
+                <div class="text-center" onclick="addBookmark()">
+                    <button class="btn btn-submit px-5" id="submitBtn">Submit</button>
+                </div>
+            </div>
+
+            <!-- Table -->
+            <table class="table mt-4 text-center bg-light shadow-sm">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Index</th>
+                        <th>Website Name</th>
+                        <th>Visit</th>
+                        <th>Delete</th>
+                    </tr>
+                </thead>
+                <tbody id="tableContent"></tbody>
+            </table>
+
+        </div>
+
+        <!--^ Popup box for validation -->
+        <div
+            class="box-info position-absolute start-0 top-0 w-100 h-100 d-flex justify-content-center align-items-center d-none">
+            <div class="box-conent bg-white p-4 rounded-2 shadow-lg">
+                <header class="box-header w-100 d-flex justify-content-between align-items-center mb-4">
+                    <div class="circles d-flex">
+                        <span class="rounded-circle me-2"></span>
+                        <span class="rounded-circle me-2"></span>
+                        <span class="rounded-circle me-2"></span>
+                    </div>
+                    <button class="btn border-0" id="closeBtn">
+                        <i class="fa-solid fa-xmark close fs-3"></i>
+                    </button>
+                </header>
+                <p class="m-0 pb-2">
+                    Site Name or URL is not valid, please follow the rules below:
+                </p>
+                <ol class="rules list-unstyled m-0">
+                    <li><i class="fa-regular fa-circle-right p-2"></i> Site name must contain at least 3 characters</li>
+                    <li><i class="fa-regular fa-circle-right p-2"></i> Site URL must be a valid one</li>
+                </ol>
+            </div>
+        </div>
+    </main>
+    <!-- Error Modal -->
+    <div id="errorModal" class="modal-overlay" style="display: none;">
+        <div class="modal-box">
+            <div class="modal-header">
+                <span class="red"></span>
+                <span class="yellow"></span>
+                <span class="green"></span>
+                <span class="close-btn" onclick="closeModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <h5>Site Name or Url is not valid, Please follow the rules below :</h5>
+                <ul>
+                    <li>➕ Site name must contain at least 3 characters</li>
+                    <li>➕ Site URL must be a valid one</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>

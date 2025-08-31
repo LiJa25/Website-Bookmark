@@ -1,0 +1,90 @@
+body {
+    background-color: #fdf1e7;
+}
+
+h1 {
+    font-family: "Poppins", sans-serif;
+    font-weight: 700;
+    color: #2e2e2e;
+}
+
+.btn-submit {
+    background-color: #e0592a;
+    color: white;
+    transition: 0.3s;
+}
+
+.btn-submit:hover {
+    background-color: #c7471c;
+    color: #fff;
+}
+
+.box-info .box-conent {
+    max-width: 500px;
+}
+
+.circles span {
+    width: 15px;
+    height: 15px;
+    display: inline-block;
+    background: #dc3545;
+}
+
+.circles span:nth-child(2) {
+    background: #ffc107;
+}
+
+.circles span:nth-child(3) {
+    background: #198754;
+
+}
+
+.form-control:focus {
+    border-color: #ffc107;
+    box-shadow: 0 0 0;
+}
+
+h1::after {
+    content: "";
+    width: 105%;
+    height: 20px;
+    background-color: #fbc44c;
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: -1;
+    transition: all 0.3s ease-in-out;
+}
+
+.visit-btn {
+    background-color: #b9dc60;
+    color: white;
+    transition: all 0.3s ease-in-out;
+}
+
+
+.visit-btn:hover {
+    background-color: #95bc32;
+    color: white;
+}
+
+h1:hover::after {
+    height: 45%;
+
+}
+
+.text-success {
+    font-family: "Righteous", cursive;
+    font-size: 25px;
+    font-weight: bold;
+    background: linear-gradient(to right, #3ca55c, #f0f717bc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+h1 {
+    font-family: "Pacifico", cursive;
+    position: relative;
+    font-size: 50px;
+}
